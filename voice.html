@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Voice Receptionist Demo</title>
+<link rel="stylesheet" href="voice-style.css">
+</head>
+<body>
+<header>
+  <h1>AI Voice Receptionist <span class="badge">Demo</span></h1>
+  <p>Simulated call by Emmanuel Eni. Sample businesses only, no real bookings are made. Type as the caller, or use the microphone if your browser offers it. This demo runs in your browser.</p>
+  <div class="controls">
+    <div class="seg" role="tablist" aria-label="Business type">
+      <button id="modeClinic" class="active">Dental clinic</button>
+      <button id="modeHome">Home services</button>
+    </div>
+    <label class="check"><input type="checkbox" id="afterHours"> After hours</label>
+    <label class="check"><input type="checkbox" id="speak"> Speak replies</label>
+    <button id="restart">Restart call</button>
+  </div>
+  <p id="bizLine" class="biz"></p>
+</header>
+<main>
+  <section class="call" aria-label="Simulated call">
+    <div id="chat" class="chat"></div>
+    <div class="quick" id="quick"></div>
+    <form id="form">
+      <input id="input" autocomplete="off" placeholder="Type what the caller says..." aria-label="Caller message">
+      <button type="button" id="mic" title="Use microphone if available">Mic</button>
+      <button type="button" id="silence" title="Simulate caller silence">Silence</button>
+      <button type="submit" class="primary">Send</button>
+    </form>
+    <p class="hint">Try asking for a fixed price, saying "human", or describing an emergency. The guardrails are part of the demo.</p>
+  </section>
+  <aside class="summary" aria-label="Call summary">
+    <h2>What the business receives</h2>
+    <pre id="summary">Start the call to see the summary build up.</pre>
+    <button id="copy">Copy summary</button>
+    <button id="download">Download transcript</button>
+  </aside>
+</main>
+<section class="pricing" aria-label="Pricing">
+  <h2>Founding client pricing</h2>
+  <p><strong>$1,000 setup + $300/month</strong>, including <strong>400 minutes</strong> of calls each month, then <strong>$0.50/minute</strong>.</p>
+  <p>Setup covers intake questions, guardrails, human handoff rules, call summaries, and testing before launch. A live version needs a phone number, hosting, and per-minute voice costs, agreed before launch.</p>
+  <p>Demo limits: sample businesses, rule-based demo engine, no real calendar, dispatch, insurance, or payment connection. It captures a request and prepares a summary for a human callback.</p>
+  <p><a href="index.html">Both AI assistant demos</a> · Contact: <a href="mailto:eniwritess@gmail.com">eniwritess@gmail.com</a></p>
+</section>
+<script src="voice-engine.js"></script>
+<script src="voice-app.js"></script>
+</body>
+</html>

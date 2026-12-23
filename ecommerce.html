@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luma Skin Co. AI Assistant Demo</title>
+<meta name="description" content="A working demo of an AI sales and support assistant for a fictional DTC skincare brand. Demo and sample data only.">
+<link rel="stylesheet" href="ecommerce-styles.css">
+</head>
+<body>
+<a class="skip-link" href="#chat-heading">Skip to the demo chat</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand-mark" aria-hidden="true">L</div>
+    <div>
+      <p class="brand-name">Luma Skin Co.</p>
+      <p class="brand-sub">Fictional demo store. Sample products and policies.</p>
+    </div>
+    <span class="demo-badge">Demo</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">AI sales and support assistant for ecommerce brands</p>
+      <h1>Answer shoppers before they leave the page.</h1>
+      <p class="lede">This working demo shows an assistant trained only on one brand knowledge base. It recommends products by concern and budget, answers shipping, returns, ingredients and usage questions, captures email leads, and hands off to a human when it does not know.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#demo">Try the live demo</a>
+        <a class="button ghost" href="#pricing">See pricing</a>
+      </div>
+      <ul class="trust-list">
+        <li>No invented answers outside the knowledge base</li>
+        <li>Human handoff with a clear summary</li>
+        <li>Transcript the brand can review</li>
+      </ul>
+    </div>
+
+    <div class="problem-card" aria-label="The problem this solves">
+      <h2>The problem</h2>
+      <p>Shoppers ask the same questions at night, on weekends, and right before checkout. If nobody answers, some leave. If the answer is wrong, trust drops and returns rise.</p>
+      <p>A brand assistant gives a fast first answer from approved product and policy content, then brings in a human for order specific, medical, or unusual questions.</p>
+    </div>
+  </section>
+
+  <section id="demo" class="wrap demo-section" aria-labelledby="chat-heading">
+    <div class="section-head">
+      <p class="eyebrow">Try it like a shopper</p>
+      <h2 id="chat-heading">Chat with the demo assistant</h2>
+      <p>Ask about acne, dark spots, dryness, sensitivity, shipping, returns, ingredients or usage. Try an unknown question too. It should say it does not know and offer a human.</p>
+    </div>
+
+    <div class="demo-grid">
+      <section class="chat-card" aria-label="Demo chat">
+        <div class="chat-head">
+          <div>
+            <h3>Luma assistant</h3>
+            <p>Demo knowledge base only. No real orders.</p>
+          </div>
+          <span class="status-dot" aria-label="Demo online"></span>
+        </div>
+
+        <div id="messages" class="messages" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+        <div class="chips" aria-label="Suggested questions">
+          <button type="button" class="chip" data-question="I have acne and my budget is $60">Acne, budget $60</button>
+          <button type="button" class="chip" data-question="What helps dark spots under $80?">Dark spots under $80</button>
+          <button type="button" class="chip" data-question="How long does shipping take?">Shipping</button>
+          <button type="button" class="chip" data-question="What is your returns policy?">Returns</button>
+          <button type="button" class="chip" data-question="What ingredients are in the Clarifying Serum?">Ingredients</button>
+          <button type="button" class="chip" data-question="Do you sell gift cards for weddings?">Ask something unknown</button>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <label class="sr-only" for="chat-input">Type your question</label>
+          <input id="chat-input" name="message" type="text" autocomplete="off" placeholder="Type a question, for example: dry skin, budget $70">
+          <button class="button primary" type="submit">Send</button>
+        </form>
+
+        <div class="chat-tools">
+          <button type="button" id="handoff-button" class="button small ghost">Talk to a human</button>
+          <button type="button" id="export-button" class="button small ghost">Export transcript</button>
+          <button type="button" id="copy-button" class="button small ghost">Copy transcript</button>
+          <button type="button" id="clear-button" class="button small ghost">Start again</button>
+        </div>
+        <p id="tool-status" class="tool-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel-card" aria-labelledby="lead-heading">
+          <h3 id="lead-heading">Email lead capture</h3>
+          <p>Demo only. The email stays in this page and is not sent anywhere.</p>
+          <form id="lead-form" novalidate>
+            <label for="lead-email">Email address</label>
+            <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            <button class="button primary full" type="submit">Save email for sample code</button>
+            <p id="lead-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel-card" aria-labelledby="handoff-heading">
+          <h3 id="handoff-heading">Human handoff summary</h3>
+          <p id="handoff-empty">No handoff yet. Ask for a human, or ask a question outside the knowledge base.</p>
+          <pre id="handoff-summary" class="summary-box" hidden></pre>
+        </section>
+
+        <section class="panel-card" aria-labelledby="products-heading">
+          <h3 id="products-heading">Sample products</h3>
+          <p>Recommended items are highlighted after you chat.</p>
+          <div id="product-grid" class="product-grid"></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap features" aria-labelledby="features-heading">
+    <div class="section-head">
+      <p class="eyebrow">What it does</p>
+      <h2 id="features-heading">Built for the questions that block a sale</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <h3>Product guidance</h3>
+        <p>Recommends from the brand catalogue by concern and budget, with prices and a clear total. If the closest option sits above budget, it says so.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Policy answers</h3>
+        <p>Shipping, returns, ingredients and usage answers come from approved brand content, not from a general guess.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Lead capture</h3>
+        <p>Collects an email with validation for a welcome offer, quiz result, or restock note. Live setup connects to the brand email tool.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Honest fallback</h3>
+        <p>When the answer is not in the knowledge base, it says it does not know and prepares a human handoff summary.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Reviewable transcripts</h3>
+        <p>The brand can export what shoppers asked, spot missing answers, and improve product pages and FAQs.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Ready to clone</h3>
+        <p>Swap the products, policies, branding and support route for each brand. Add an LLM and Shopify order lookup in the live version.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="pricing" class="wrap pricing-section" aria-labelledby="pricing-heading">
+    <div class="pricing-card">
+      <p class="eyebrow">Founding client pricing</p>
+      <h2 id="pricing-heading">$750 setup + $200/month care</h2>
+      <p class="price-note">Founding client pricing, confirmed by Emmanuel Eni.</p>
+      <div class="pricing-grid">
+        <div>
+          <h3>Setup includes</h3>
+          <ul>
+            <li>Knowledge base built from your product and policy pages</li>
+            <li>Chat widget styled to your brand</li>
+            <li>Recommendation, FAQ, lead capture and handoff flows</li>
+            <li>Testing against real shopper questions before launch</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Monthly care includes</h3>
+          <ul>
+            <li>Hosting and monitoring for the assistant</li>
+            <li>Small product and policy updates</li>
+            <li>Transcript review and missing answer fixes</li>
+            <li>Usage limits and tool costs agreed in writing before launch</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What the client provides</h3>
+          <ul>
+            <li>Product list with prices and key ingredients or specs</li>
+            <li>Shipping, returns and support policies</li>
+            <li>Brand colours, logo and tone notes</li>
+            <li>Where handoffs and leads should go</li>
+          </ul>
+        </div>
+      </div>
+      <p class="setup-note">Target setup time is 3 to 5 days after content is received. That timing is a target for Emmanuel to confirm per brand, not a guarantee.</p>
+    </div>
+  </section>
+
+  <section class="wrap limits" aria-labelledby="limits-heading">
+    <h2 id="limits-heading">Honest limits of this demo</h2>
+    <ul>
+      <li>Luma Skin Co. is fictional. Products, prices and policies are sample data.</li>
+      <li>This page uses a local knowledge base and rules. It does not call an LLM yet.</li>
+      <li>It cannot look up live Shopify orders, stock, or customer accounts yet.</li>
+      <li>Lead capture is validated on this page only. Nothing is emailed or stored on a server.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Luma Skin Co. demo assistant. Built by Emmanuel Eni as a sales demo for ecommerce brands. Demo and sample data only.</p>
+    <p><a href="index.html">Both AI assistant demos</a> · Contact: <a href="mailto:eniwritess@gmail.com">eniwritess@gmail.com</a></p>
+  </div>
+</footer>
+
+<script src="ecommerce-engine.js"></script>
+<script src="ecommerce-app.js"></script>
+</body>
+</html>
